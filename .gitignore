@@ -1,6 +1,23 @@
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+*.egg-info/
+
+# Виртуальное окружение
 .venv/
-records.json
+venv/
+env/
+
+# IDE
 .idea/
 .vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Данные игры (создаются во время запуска)
+records.json
+
+# Логи
+*.log
