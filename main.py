@@ -102,7 +102,7 @@ class SnakeApp(tk.Tk):
 
     # игровой цикл 
     def tick(self) -> None:
-        if self.paused:
+        if self.paused or self.game.game_over:
             return
         self.game.step()
         self.draw()
@@ -123,14 +123,25 @@ class SnakeApp(tk.Tk):
     def toggle_pause(self) -> None:
         if self.game.game_over:
             return
+
         self.paused = not self.paused
-        if not self.paused and self.after_id is None:
+
+        if self.paused:
+            if self.after_id is not None:
+                self.after_cancel(self.after_id)
+                self.after_id = None
+        else:
             self.tick()
 
     def _finish_game(self) -> None:
+        if self.after_id is not None:
+            self.after_cancel(self.after_id)
+            self.after_id = None
+            
         if self.game.score > self.best_score:
             self.best_score = self.game.score
             save_records(self.best_score)
+            
         messagebox.showinfo("Игра окончена",
                             f"Ваш счёт: {self.game.score}\nРекорд: {self.best_score}")
         self.draw()
